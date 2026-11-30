@@ -17,7 +17,7 @@ export const projects: readonly Project[] = [
   {
     name: "x",
     description: "Hex, but it also does stuff. Dictation for Linux.",
-    url: "https://x.querencia.art",
+    url: "https://x.0xque.com",
     repo: "https://github.com/0xQuerencia/x",
   },
   {
