@@ -5,16 +5,13 @@ import Labs from "./Labs";
 import GitHubHeatmap from "./GitHubHeatmap";
 import PixlPreview from "./PixlPreview";
 import { useHorizontalScroll } from "./useHorizontalScroll";
+import MorphNavigation from "./MorphNavigation";
 
 const PANEL_COUNT = 5;
 // Panel indexes, in track order.
-const HOME = 0;
 const ABOUT = 1;
 const PROJECTS = 2;
-const LABS = 3;
-const CONTACT = 4;
 
-const PROMPT_PATHS = ["~", "~/about", "~/projects", "~/labs", "~/contact"] as const;
 
 const PROJECT_SCREENSHOTS: Record<string, string> = {
   pixie: "Pixie website with a pixel-art night scene and setup page",
@@ -56,24 +53,6 @@ const InstagramIcon = () => (
 
 export default function App() {
   const { outerRef, trackRef, goTo, active } = useHorizontalScroll(PANEL_COUNT);
-  const navLink = (label: string, index: number) => {
-    const isActive = index === active;
-    return (
-    <li>
-      <a
-        href={`#${label}`}
-        className={isActive ? "active" : undefined}
-        aria-current={isActive ? "page" : undefined}
-        onClick={(e) => {
-          e.preventDefault();
-          goTo(index);
-        }}
-      >
-        {label}
-      </a>
-    </li>
-    );
-  };
 
   return (
     <main>
@@ -84,18 +63,7 @@ export default function App() {
       <div className="veil" aria-hidden="true" />
       <div className="edge-fade" aria-hidden="true" />
 
-      <nav className="nav" aria-label="Main">
-        <span className="prompt">
-          0xque@home:<span className="prompt-path" key={active}>{PROMPT_PATHS[active] ?? "~"}</span>
-        </span>
-        <ul className="nav-links">
-          {navLink("home", HOME)}
-          {navLink("about", ABOUT)}
-          {navLink("projects", PROJECTS)}
-          {navLink("labs", LABS)}
-          {navLink("contact", CONTACT)}
-        </ul>
-      </nav>
+      <MorphNavigation active={active} goTo={goTo} />
 
       <div className="h-outer" ref={outerRef}>
         <div className="h-sticky">

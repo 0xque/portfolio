@@ -70,7 +70,7 @@ export function useHorizontalScroll(panelCount: number) {
       if (!outer || !track) return;
 
       const scrollTo = (top: number) =>
-        lenisRef.current ? lenisRef.current.scrollTo(top) : window.scrollTo({ top, behavior: "smooth" });
+        lenisRef.current ? lenisRef.current.scrollTo(top) : window.scrollTo({ top, behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? "instant" : "smooth" });
 
       if (window.matchMedia(NARROW_QUERY).matches) {
         const panel = track.children[index] as HTMLElement;

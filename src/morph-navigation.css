@@ -1,0 +1,124 @@
+/* PrimeAsia-style two-stage nav, independently implemented for 0xque. */
+.nav.morph-header {
+  background: transparent !important;
+  padding: 20px clamp(16px, var(--gutter), 120px);
+}
+.morph-brand { border: 0; background: none; font: inherit; font-family: var(--mono); color: var(--ink); padding: 0; cursor: pointer; text-align: left; }
+.morph-trigger, .morph-dialog {
+  --morph-surface: #fbfbfb; --morph-ink: #161616; --morph-accent: #fca129;
+  --morph-gutter: 10px; --morph-radius: 12px;
+  --morph-ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: Inter, system-ui, sans-serif;
+}
+.morph-trigger {
+  display: inline-flex; align-items: center; gap: 16px;
+  background: var(--morph-surface); color: var(--morph-ink); border: 0;
+  border-radius: 8px; padding: 10px 14px; min-height: 44px;
+  font-size: .88rem; font-weight: 600; cursor: pointer;
+}
+.morph-menu-icon { display: grid; gap: 5px; width: 18px; }
+.morph-menu-icon i { display: block; height: 1.5px; background: currentColor; }
+.morph-dialog {
+  box-sizing: border-box; position: fixed; inset: 0; margin: 0;
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  border: 0; padding: var(--morph-gutter); background: transparent; overflow: hidden;
+  color: var(--morph-ink); line-height: 1.24; overscroll-behavior: contain;
+}
+.morph-dialog::backdrop { background: rgb(15 15 18 / .42); }
+html:has(.morph-dialog[open]) { overflow: hidden; }
+.morph-split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--morph-gutter); height: 100%; min-height: 0;
+}
+.morph-right {
+  grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow-y: auto;
+  background: var(--morph-surface); border-radius: var(--morph-radius);
+  padding: clamp(20px, 3vw, 48px); display: flex; flex-direction: column; gap: 24px;
+  scrollbar-width: thin; overscroll-behavior: contain;
+}
+.morph-top, .morph-bento-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.morph-eyebrow { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #575757; }
+.morph-close, .morph-back {
+  border: 0; background: transparent; color: var(--morph-ink); display: inline-flex; align-items: center;
+  gap: 12px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; min-height: 44px;
+}
+.morph-close-dot {
+  background: var(--morph-accent); color: var(--morph-ink); border-radius: 50%;
+  width: 34px; height: 34px; display: grid; place-items: center; font-size: 25px; font-weight: 400; line-height: 1;
+}
+.morph-links { list-style: none; margin: auto 0; padding: 0; display: grid; gap: 0; }
+.morph-links button {
+  border: 0; border-bottom: 1px solid #deddd9; width: 100%; background: transparent; color: var(--morph-ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+  padding: clamp(8px, 1.2vh, 14px) 0; min-height: 44px; cursor: pointer;
+  font: inherit; font-weight: 500; font-size: clamp(1.65rem, 4.1vw, 4.3rem); letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.morph-link-marker { font-size: 1.35rem; font-weight: 400; color: #696969; opacity: .55; }
+.morph-links button[aria-current="location"] .morph-link-marker { color: #9b5100; opacity: 1; }
+.morph-links button[aria-pressed="true"] span:first-child { text-decoration: underline; text-decoration-color: var(--morph-accent); text-underline-offset: 7px; text-decoration-thickness: 3px; }
+.morph-links button[aria-pressed="true"] .morph-link-marker, .morph-links button:hover .morph-link-marker { opacity: 1; color: var(--morph-ink); }
+.morph-meta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.morph-meta a { color: var(--morph-ink); text-decoration: none; font-size: .85rem; padding-block: 9px; }
+.morph-meta a:hover { text-decoration: underline; }
+.morph-contact, .morph-tile {
+  border: 0; border-radius: 10px; padding: clamp(16px, 2vw, 30px); color: #fff;
+  background: #151515; position: relative; isolation: isolate; overflow: hidden;
+  width: 100%; min-width: 0; text-align: left; text-decoration: none; cursor: pointer; font: inherit;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+}
+.morph-contact { min-height: clamp(108px, 19vh, 180px); }
+.morph-contact small, .morph-tile small { display: block; font-size: .78rem; font-weight: 500; margin-bottom: .45rem; }
+.morph-contact strong, .morph-tile strong { display: block; font-size: clamp(1.45rem, 3vw, 2.9rem); letter-spacing: -.045em; line-height: 1.07; font-weight: 500; }
+.morph-arrow {
+  flex: none; display: grid; place-items: center; background: #fbfbfb; color: #161616;
+  width: clamp(36px, 4vw, 48px); aspect-ratio: 1; border-radius: 50%; font-size: 1.4rem;
+}
+.morph-left { grid-column: 1; grid-row: 1; min-height: 0; min-width: 0; overflow: hidden; border-radius: var(--morph-radius); }
+.morph-brand-scrim { height: 100%; display: grid; place-items: center; cursor: pointer; }
+.morph-brand-tile {
+  border: 0; border-radius: 12px; background: var(--morph-surface); color: var(--morph-ink);
+  width: 110px; aspect-ratio: 1; cursor: pointer; display: grid; place-content: center; gap: 6px; justify-items: center;
+  font: 600 .9rem var(--mono);
+}
+.morph-brand-tile img { width: 38px; height: 38px; }
+.morph-bento { height: 100%; display: grid; grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px; background: var(--morph-surface); border-radius: var(--morph-radius); }
+.morph-bento-top { display: none; }
+.morph-tile--2 { background: var(--morph-accent); color: var(--morph-ink); }
+.morph-tile--3 { background: #deddd9; color: var(--morph-ink); }
+.morph-tile.has-image { color: white; background: #151515; }
+.morph-tile.has-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #151515 0%, #151515d9 25%, #15151500 70%), linear-gradient(0deg, #0008, transparent 70%); z-index: -1; }
+.morph-image { position: absolute; inset: 0 0 0 auto; object-fit: cover; width: min(68%, 420px); height: 100%; z-index: -2; }
+.morph-tile-copy { min-width: 0; overflow-wrap: anywhere; }
+.morph-dialog :focus-visible, .morph-trigger:focus-visible { outline: 3px solid #b35d00; outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .morph-dialog[open]::backdrop { animation: morph-scrim-in 320ms ease-out both; }
+  .morph-dialog[open] .morph-brand-scrim { animation: morph-brand-in 320ms ease-out both; }
+  .morph-dialog[open] .morph-links li { animation: morph-link-in 380ms var(--morph-ease) both; }
+  .morph-dialog[open] .morph-contact { animation: morph-link-in 460ms 140ms var(--morph-ease) both; }
+  .morph-bento .morph-tile { animation: morph-tile-in 420ms var(--morph-ease) both; }
+  .morph-bento .morph-tile:nth-child(3) { animation-delay: 60ms; }
+  .morph-bento .morph-tile:nth-child(4) { animation-delay: 120ms; }
+  .morph-tile, .morph-contact { transition: filter 180ms ease; }
+  .morph-tile:hover, .morph-contact:hover { filter: brightness(.92); }
+  .morph-dialog[data-closing="true"]::backdrop, .morph-dialog[data-closing="true"] .morph-left { animation: morph-scrim-out 340ms ease both; }
+}
+@keyframes morph-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes morph-scrim-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes morph-brand-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes morph-link-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes morph-tile-in { from { opacity: .2; clip-path: inset(100% 0 0 0 round 10px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 10px); } }
+@media (max-width: 899px) {
+  .nav.morph-header { flex-direction: row; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+  .morph-brand { font-size: .78rem; overflow-wrap: anywhere; }
+  .morph-split { grid-template-columns: minmax(0, 1fr); }
+  .morph-right, .morph-left { grid-column: 1; grid-row: 1; }
+  .morph-right { padding: 20px; gap: 16px; }
+  .morph-links button { font-size: clamp(1.75rem, 8vw, 3.5rem); }
+  .morph-dialog[data-selected="false"] .morph-left, .morph-dialog[data-selected="true"] .morph-right { display: none; }
+  .morph-bento-top { display: flex; padding: 0 4px; }
+  .morph-bento { grid-template-rows: auto repeat(3, minmax(130px, 1fr)); overflow: auto; }
+  .morph-tile { padding: 18px; }
+  .morph-tile strong { font-size: clamp(1.45rem, 6vw, 2.6rem); }
+}
+@media (min-width: 900px) { .morph-bento { grid-template-rows: repeat(3, minmax(0, 1fr)); } }
