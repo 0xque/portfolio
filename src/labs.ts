@@ -1,4 +1,4 @@
-export const GITHUB_USER = "0xQuerencia";
+export const GITHUB_USER = "0xque";
 export const LAB_WINDOW_DAYS = 14;
 export const LAB_MAX_PROJECTS = 3;
 

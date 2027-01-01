@@ -121,7 +121,7 @@ export default function App() {
               <div className="about">
                 <h2 id="about-title" className="label">about me</h2>
                 <p>
-                  Hey there, I'm Ricky, also known online as <span className="hl">0xQuerencia</span>.
+                  Hey there, I'm Ricky, also known online as <span className="hl">0xque</span>.
                 </p>
                 <p>
                   I enjoy messing around with linux, building dev tools, ricing, and automation cuz I am lazy asf.
@@ -186,13 +186,13 @@ export default function App() {
                 <h2 id="contact-title" className="contact-title">contact</h2>
                 <ul className="contact-links">
                   <li>
-                    <a href="mailto:me@querencia.art">
+                    <a href="mailto:me@0xque.com">
                       <MailIcon />
-                      me@querencia.art
+                      me@0xque.com
                     </a>
                   </li>
                   <li>
-                    <a href="https://github.com/0xQuerencia" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/0xque" target="_blank" rel="noopener noreferrer">
                       <GithubIcon />
                       github
                     </a>

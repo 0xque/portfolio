@@ -13,7 +13,7 @@ export default function Labs() {
       </p>
       <a
         className="labs-coming-link"
-        href="https://github.com/0xQuerencia"
+        href="https://github.com/0xque"
         target="_blank"
         rel="noopener noreferrer"
       >

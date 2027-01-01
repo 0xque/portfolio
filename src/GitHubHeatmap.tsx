@@ -1,6 +1,6 @@
 import { type FocusEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
-const GITHUB_USER = "0xQuerencia";
+const GITHUB_USER = "0xque";
 const API_URL = "https://github-contributions-api.jogruber.de/v4/" + GITHUB_USER + "?y=last";
 const DAY_MS = 86_400_000;
 const WEEK_MS = DAY_MS * 7;
@@ -190,7 +190,7 @@ export default function GitHubHeatmap() {
               aria-label={"GitHub contributions over the last " + (compact ? "26 weeks" : "12 months") + ". Use arrow keys to explore days."}
               onMouseLeave={hideTooltip}
             >
-              <title>GitHub contributions for 0xQuerencia</title>
+              <title>GitHub contributions for 0xque</title>
               {chart.months.map((month, index) => (
                 <text key={index} x={month.x} y={12} className="github-activity-axis">
                   {month.label}

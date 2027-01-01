@@ -17,7 +17,7 @@ Four audiences, confirmed by the owner ("all of the above"):
 
 ## Product Purpose
 
-Personal portfolio for Ricky Parmar (GitHub: 0xQuerencia). It introduces the owner, shows featured projects from pinned GitHub repos, and links out to them.
+Personal portfolio for Ricky Parmar (GitHub: 0xque). It introduces the owner, shows featured projects from pinned GitHub repos, and links out to them.
 
 Success, as the owner put it: visitors explore the projects, follow the GitHub, or get in touch. No single call to action is required.
 
@@ -39,14 +39,14 @@ The owner's own line: "I'd rather build it than pay for it." The site presents s
 
 ## Brand Commitments
 
-- Name: Ricky Parmar. Handle: 0xQuerencia.
+- Name: Ricky Parmar. Handle: 0xque.
 - Motto: "I'd rather build it than pay for it." (the owner's words, to be kept as written)
 - Voice: first person and plain. Speak in the owner's own words rather than corporate phrasing.
 
 ## Evidence on Hand
 
 - `src/data.ts`: six pinned repos with their descriptions and links. Two have live sites: pixie.support and pixl.hackclub.com.
-- Contact email: me@querencia.art, published on the site in the "Get in touch" panel at the owner's request.
+- Contact email: me@0xque.com, published on the site in the "Get in touch" panel at the owner's request.
 - Absent, and not to be invented: photo, resume, testimonials, case studies, metrics, employer, school.
 
 ## Product Principles
