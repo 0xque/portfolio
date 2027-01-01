@@ -1,35 +1,18 @@
 import { Ascii } from "ascii.rest/react";
 import * as earthrise from "ascii.rest/pieces/earthrise";
-import { projects } from "./data";
-import Labs from "./Labs";
+import { useCallback, useState } from "react";
 import GitHubHeatmap from "./GitHubHeatmap";
-import PixlPreview from "./PixlPreview";
+import Projects from "./Projects";
 import { useHorizontalScroll } from "./useHorizontalScroll";
 
-const PANEL_COUNT = 5;
+const PANEL_COUNT = 4;
 // Panel indexes, in track order.
 const HOME = 0;
 const ABOUT = 1;
 const PROJECTS = 2;
-const LABS = 3;
-const CONTACT = 4;
+const CONTACT = 3;
 
-const PROMPT_PATHS = ["~", "~/about", "~/projects", "~/labs", "~/contact"] as const;
-
-const PROJECT_SCREENSHOTS: Record<string, string> = {
-  pixie: "Pixie website with a pixel-art night scene and setup page",
-  x: "X website showing the dictation app and desktop interface",
-  ripple: "Ripple website with pixel characters and its what-if tagline",
-};
-
-
-const PROJECT_TAGS: Record<string, readonly string[]> = {
-  pixl: ["YSWS"],
-  aether: ["Hyprland", "Quickshell"],
-  x: ["Linux", "dictation"],
-  pixie: ["Slack", "bot"],
-  ripple: ["simulation"],
-};
+const PROMPT_PATHS = ["~", "~/about", "~/projects", "~/contact"] as const;
 
 // Drawn icons, one stroke weight, in currentColor.
 const GithubIcon = () => (
@@ -55,7 +38,9 @@ const InstagramIcon = () => (
 );
 
 export default function App() {
-  const { outerRef, trackRef, goTo, active } = useHorizontalScroll(PANEL_COUNT);
+  const [projectOpen, setProjectOpen] = useState(false);
+  const { outerRef, trackRef, goTo, active } = useHorizontalScroll(PANEL_COUNT, projectOpen);
+  const onExpandedChange = useCallback((open: boolean) => setProjectOpen(open), []);
   const navLink = (label: string, index: number) => {
     const isActive = index === active;
     return (
@@ -92,7 +77,6 @@ export default function App() {
           {navLink("home", HOME)}
           {navLink("about", ABOUT)}
           {navLink("projects", PROJECTS)}
-          {navLink("labs", LABS)}
           {navLink("contact", CONTACT)}
         </ul>
       </nav>
@@ -121,7 +105,7 @@ export default function App() {
               <div className="about">
                 <h2 id="about-title" className="label">about me</h2>
                 <p>
-                  Hey there, I'm Ricky, also known online as <span className="hl">0xQuerencia</span>.
+                  Hey there, I'm Ricky, also known online as <span className="hl">0xque</span>.
                 </p>
                 <p>
                   I enjoy messing around with linux, building dev tools, ricing, and automation cuz I am lazy asf.
@@ -134,51 +118,7 @@ export default function App() {
             </section>
 
             <section className="panel" aria-labelledby="projects-title">
-              <div className="projects">
-                <h2 id="projects-title" className="label">projects</h2>
-                <ul className="project-bento">
-                  {projects.map((project) => (
-                    <li className={`project-card project-card--${project.name}`} key={project.name}>
-                      <div className="project-card-content">
-                        <h3>{project.name}</h3>
-                        <p>{project.description}</p>
-                        {PROJECT_TAGS[project.name] && (
-                          <div className="project-tags">
-                            {PROJECT_TAGS[project.name].map((tag) => (
-                              <span key={tag}>{tag}</span>
-                            ))}
-                          </div>
-                        )}
-                        <div className="project-actions">
-                          {project.url && (
-                            <a className="btn project-open-site" href={project.url} target="_blank" rel="noopener noreferrer">
-                              Open site <span className="btn-arrow" aria-hidden="true">↗</span>
-                            </a>
-                          )}
-                          <a className="btn project-view-code" href={project.repo} target="_blank" rel="noopener noreferrer">
-                            View code <span className="btn-arrow" aria-hidden="true">↗</span>
-                          </a>
-                        </div>
-                      </div>
-                      {project.name === "pixl" && <PixlPreview />}
-                      {PROJECT_SCREENSHOTS[project.name] && (
-                        <div className={`project-screenshot project-screenshot--${project.name}`}>
-                          <img
-                            src={project.name === "ripple" ? "/previews/ripple-v2.webp" : `/previews/${project.name}.webp`}
-                            alt={PROJECT_SCREENSHOTS[project.name]}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
-            <section className="panel panel--labs" id="labs" aria-labelledby="labs-title">
-              <Labs />
+              <Projects onExpandedChange={onExpandedChange} />
             </section>
 
             <section className="panel contact" id="contact" aria-labelledby="contact-title">
@@ -186,13 +126,13 @@ export default function App() {
                 <h2 id="contact-title" className="contact-title">contact</h2>
                 <ul className="contact-links">
                   <li>
-                    <a href="mailto:me@querencia.art">
+                    <a href="mailto:me@0xque.com">
                       <MailIcon />
-                      me@querencia.art
+                      me@0xque.com
                     </a>
                   </li>
                   <li>
-                    <a href="https://github.com/0xQuerencia" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/0xque" target="_blank" rel="noopener noreferrer">
                       <GithubIcon />
                       github
                     </a>

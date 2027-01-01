@@ -9,11 +9,14 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
  * tall per panel, the inner track is pinned, and its x-offset follows scroll progress.
  * Phone: the panels stack normally and the active panel is the one nearest the top.
  */
-export function useHorizontalScroll(panelCount: number) {
+export function useHorizontalScroll(panelCount: number, locked = false) {
   const outerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const lockedRef = useRef(locked);
   const [active, setActive] = useState(0);
+
+  lockedRef.current = locked;
 
   // Lenis smooths the real window scroll, so the scroll listener below keeps working unchanged.
   useEffect(() => {
@@ -27,6 +30,21 @@ export function useHorizontalScroll(panelCount: number) {
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (locked) {
+      lenisRef.current?.stop();
+      root.classList.add("is-scroll-locked");
+    } else {
+      lenisRef.current?.start();
+      root.classList.remove("is-scroll-locked");
+    }
+    return () => {
+      root.classList.remove("is-scroll-locked");
+      lenisRef.current?.start();
+    };
+  }, [locked]);
+
+  useEffect(() => {
     const outer = outerRef.current;
     const track = trackRef.current;
     if (!outer || !track) return;
@@ -34,6 +52,7 @@ export function useHorizontalScroll(panelCount: number) {
 
     let lastIndex = 0;
     const update = () => {
+      if (lockedRef.current) return;
       let index = 0;
       if (narrow.matches) {
         track.style.transform = "";
@@ -65,6 +84,7 @@ export function useHorizontalScroll(panelCount: number) {
 
   const goTo = useCallback(
     (index: number) => {
+      if (lockedRef.current) return;
       const outer = outerRef.current;
       const track = trackRef.current;
       if (!outer || !track) return;

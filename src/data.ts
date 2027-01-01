@@ -17,25 +17,25 @@ export const projects: readonly Project[] = [
   {
     name: "x",
     description: "Hex, but it also does stuff. Dictation for Linux.",
-    url: "https://x.querencia.art",
-    repo: "https://github.com/0xQuerencia/x",
+    url: "https://x.0xque.com",
+    repo: "https://github.com/0xque/x",
   },
   {
     name: "aether",
     description: "My Quickshell island for Hyprland.",
-    url: "https://0xquerencia.github.io/aether/",
-    repo: "https://github.com/0xQuerencia/aether",
+    url: "https://0xque.github.io/aether/",
+    repo: "https://github.com/0xque/aether",
   },
   {
     name: "pixie",
     description: "A Slack support bot for Hack Club programs.",
     url: "https://pixie.support",
-    repo: "https://github.com/0xQuerencia/pixie",
+    repo: "https://github.com/0xque/pixie",
   },
   {
     name: "ripple",
     description: "Cause and effect simulation. Answers your WHAT IF questions.",
-    url: "https://ripple.querencia.art",
-    repo: "https://github.com/0xQuerencia/ripple",
+    url: "https://ripple.0xque.com",
+    repo: "https://github.com/0xque/ripple",
   },
 ];
