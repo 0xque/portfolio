@@ -12,6 +12,7 @@ const COLORS = ["#1b2433", "#254a78", "#3270ae", "#4f9cff", "#a1cfff"];
 
 type Contribution = { date: string; count: number; level: number };
 type ContributionData = { days: Contribution[]; total: number };
+type ChartDay = Contribution & { week: number; weekday: number };
 
 function isContribution(value: unknown): value is Contribution {
   if (!value || typeof value !== "object") return false;
@@ -46,8 +47,12 @@ function readContributions(value: unknown): ContributionData {
 
 function formatDay(date: string) {
   return new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
-    weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
+}
+
+function readoutText(day: ChartDay) {
+  return formatDay(day.date) + " · " + day.count + (day.count === 1 ? " contribution" : " contributions");
 }
 
 function calendarLayout(days: Contribution[], weeks: number) {
@@ -87,9 +92,8 @@ export default function GitHubHeatmap() {
   const [error, setError] = useState(false);
   const [compact, setCompact] = useState(false);
   const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
-  const tooltipRef = useRef<HTMLDivElement>(null);
-  const tooltipCountRef = useRef<HTMLElement>(null);
-  const tooltipDateRef = useRef<HTMLSpanElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const readoutRef = useRef<HTMLParagraphElement>(null);
   const focusDateRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -121,29 +125,41 @@ export default function GitHubHeatmap() {
     [data, compact],
   );
   const defaultFocusDate = chart?.cells[chart.cells.length - 1]?.date;
+  const idleReadout = data
+    ? data.total.toLocaleString() + " contributions in the last 12 months"
+    : "";
 
-  // Only the tooltip's DOM changes on hover; React doesn't redraw ~365 cells.
-  const showTooltip = (day: Contribution & { week: number; weekday: number }) => {
-    const tooltip = tooltipRef.current;
-    if (!tooltip || !chart || !tooltipCountRef.current || !tooltipDateRef.current) return;
-    tooltipCountRef.current.textContent =
-      day.count + (day.count === 1 ? " contribution" : " contributions");
-    tooltipDateRef.current.textContent = formatDay(day.date);
-    tooltip.style.setProperty("--tooltip-x", ((LEFT + day.week * STEP + CELL / 2) / chart.width * 100) + "%");
-    tooltip.style.setProperty("--tooltip-y", ((TOP + day.weekday * STEP) / chart.height * 100) + "%");
-    tooltip.hidden = false;
+  const clearRipple = () => {
+    svgRef.current?.querySelectorAll(".is-hot, .is-near-1, .is-near-2").forEach((cell) => {
+      cell.classList.remove("is-hot", "is-near-1", "is-near-2");
+    });
   };
 
-  const hideTooltip = () => {
-    if (tooltipRef.current) tooltipRef.current.hidden = true;
+  const showDay = (day: ChartDay) => {
+    if (readoutRef.current) readoutRef.current.textContent = readoutText(day);
+    const svg = svgRef.current;
+    if (!svg || !chart) return;
+    clearRipple();
+    for (const cell of chart.cells) {
+      const distance = Math.max(Math.abs(cell.week - day.week), Math.abs(cell.weekday - day.weekday));
+      if (distance > 2) continue;
+      const node = svg.querySelector('[data-contribution-date="' + cell.date + '"]');
+      if (!node) continue;
+      node.classList.add(distance === 0 ? "is-hot" : distance === 1 ? "is-near-1" : "is-near-2");
+    }
   };
 
-  const focusCell = (event: FocusEvent<SVGRectElement>, day: Contribution & { week: number; weekday: number }) => {
+  const hideDay = () => {
+    clearRipple();
+    if (readoutRef.current) readoutRef.current.textContent = idleReadout;
+  };
+
+  const focusCell = (event: FocusEvent<SVGRectElement>, day: ChartDay) => {
     const cell = event.currentTarget;
     cell.ownerSVGElement?.querySelector('[tabindex="0"]')?.setAttribute("tabindex", "-1");
     cell.setAttribute("tabindex", "0");
     focusDateRef.current = day.date;
-    showTooltip(day);
+    showDay(day);
   };
 
   const moveFocus = (event: KeyboardEvent<SVGRectElement>, date: string) => {
@@ -172,7 +188,9 @@ export default function GitHubHeatmap() {
         </a>
       </div>
       {data && (
-        <p className="github-activity-total">{data.total.toLocaleString()} contributions in the last 12 months</p>
+        <p ref={readoutRef} className="github-activity-readout" aria-live="polite">
+          {idleReadout}
+        </p>
       )}
       {!data && !error && <p className="github-activity-message" role="status">loading contributions...</p>}
       {error && (
@@ -184,11 +202,12 @@ export default function GitHubHeatmap() {
         <>
           <div className="github-activity-visual">
             <svg
+              ref={svgRef}
               className="github-activity-chart"
               viewBox={"0 0 " + chart.width + " " + chart.height}
               role="group"
               aria-label={"GitHub contributions over the last " + (compact ? "26 weeks" : "12 months") + ". Use arrow keys to explore days."}
-              onMouseLeave={hideTooltip}
+              onMouseLeave={hideDay}
             >
               <title>GitHub contributions for 0xque</title>
               {chart.months.map((month, index) => (
@@ -216,17 +235,13 @@ export default function GitHubHeatmap() {
                   tabIndex={day.date === (focusDateRef.current ?? defaultFocusDate) ? 0 : -1}
                   role="img"
                   aria-label={day.count + (day.count === 1 ? " contribution" : " contributions") + " on " + formatDay(day.date)}
-                  onMouseEnter={() => showTooltip(day)}
+                  onMouseEnter={() => showDay(day)}
                   onFocus={(event) => focusCell(event, day)}
-                  onBlur={hideTooltip}
+                  onBlur={hideDay}
                   onKeyDown={(event) => moveFocus(event, day.date)}
                 />
               ))}
             </svg>
-            <div ref={tooltipRef} className="github-activity-tooltip" role="tooltip" hidden>
-              <strong ref={tooltipCountRef} />
-              <span ref={tooltipDateRef} />
-            </div>
           </div>
           <div className="github-activity-footer">
             <span>{compact ? "last 26 weeks" : "last 12 months"}</span>
